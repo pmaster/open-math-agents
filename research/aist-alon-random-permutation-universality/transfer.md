@@ -1,5 +1,7 @@
 # From fixed-size online embeddings to simultaneous random universality
 
+Adam Ever-Hadani publicly offered a counterexample to the full sharp conjecture on November 10, before this release. His manuscript argues that the sequence of repeated descending pairs requires a coefficient strictly above 1/4. We have not independently verified that proof. The claimed obstruction is consistent with our upper bound. [Earlier counterexample manuscript](https://github.com/adamhadani/superpatterns/blob/8a7c3a90362d9e25e0e43034aaa4df687ee5f736/output/pdf/layered-refutation.pdf)
+
 Let $\beta(\rho)$ be the minimum expected number of iid uniform marks needed by an online algorithm to embed a specified permutation $\rho$. Write $B_m=\max_{\rho\in S_m}\beta(\rho)$. Fix $m$. For every $C>B_m/m^2$, a uniform permutation on $\lceil C k^2\rceil$ letters contains **all** length-$k$ permutations with probability tending to one. Consequently this holds for every $C>0.50568$, by Theorem 1.5 of Altschuler, Dubroff and Tikhomirov. The lower obstruction from the longest increasing subsequence remains $1/4$. [Altschuler, Dubroff and Tikhomirov, Theorems 1.1 and 1.5](https://arxiv.org/html/2608.19050v1)
 
 ## The local rule

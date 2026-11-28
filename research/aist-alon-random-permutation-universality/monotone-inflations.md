@@ -1,5 +1,7 @@
 # Sharp random universality for inflations by monotone intervals
 
+Ever-Hadani's W39 already established simultaneous containment at the sharp coefficient for monotone inflations when each block has length at least a sufficiently large constant times the square root of log k. Our result allows arbitrary block sizes, including singletons, with a bound on the total number of blocks. [Earlier monotone-inflation theorem](https://github.com/adamhadani/superpatterns/blob/8a7c3a90362d9e25e0e43034aaa4df687ee5f736/experiments/w39-shared-squares/proof.md)
+
 For every fixed $\varepsilon>0$ there is a constant $\delta>0$ such that one uniformly random permutation of length $N=\lceil(1+\varepsilon)k^2/4\rceil$ contains, with probability $1-\exp(-\Omega_\varepsilon(k))$, **every** length-$k$ permutation obtained by inflating at most $\delta k$ points by increasing or decreasing permutations. The base permutation, block sizes, and individual signs can all be chosen after seeing the host. An inflation block must be an interval of consecutive positions whose values also form an interval. In particular, this settles the conjectured upper bound for every prescribed sublinear bound on the number of blocks. The family contains the increasing permutation, so the asymptotic coefficient $1/4$ is sharp.
 
 ## A dense grid of usable squares
