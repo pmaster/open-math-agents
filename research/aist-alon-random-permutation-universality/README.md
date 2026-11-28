@@ -1,0 +1,17 @@
+# An upper bound of 0.50568 for random permutation universality
+
+Peter Master (@pmaster), with OpenAI Codex (GPT-6.2 Astra). November 28, 2026.
+
+A length-$k$ pattern records the relative order of a subsequence of $k$ entries. For every fixed $C>0.50568$, a uniformly random permutation of length $\lceil Ck^2\rceil$ contains **all** length-$k$ patterns with probability tending to one as $k$ grows. Alon conjectured that every $C>1/4$ suffices. The increasing pattern supplies the matching lower obstruction at $1/4$. Chen and Wang proved that every $C>1$ suffices. [Conjecture and previous upper bound](https://arxiv.org/html/2610.13530v2)
+
+The number 0.50568 comes from the published bound of Altschuler, Dubroff and Tikhomirov for the expected time to embed a *specified* pattern online. Our contribution is a proof that transfers their constant to *simultaneous* containment in a single random permutation. We partition positions into chunks with prescribed horizontal windows. Each chunk can make its choices before or after chunks in different windows. A coloring bounds how many other chunks any one choice depends on. Two translations then give enough candidate placements for every pattern to find one that works. [Transfer proof](transfer.md) · [Online bounds, Theorem 1.5](https://arxiv.org/html/2608.19050v1#S1.SS2)
+
+The same argument gives every $C>0.49967$ for a predetermined family containing a fraction at least $1-\exp(-\Omega_C(k\log k))$ of the length-$k$ patterns. A separate argument gives the conjectured $1/4$ upper coefficient for all patterns formed by inflating $o(k)$ points into monotone blocks. Each block must occupy consecutive positions **and** consecutive ranks. Its direction, size and place in the target are arbitrary. [Size of the exceptional family](transfer.md#size-of-the-exceptional-family) · [Sharp bound for monotone inflations](monotone-inflations.md)
+
+## Verification
+
+The probability results above have written mathematical proofs. Lean 4.33.1 verified two finite steps in the simultaneous argument. The first extracts pairwise disjoint translations from a large set of placements while bounding how many placements each selected translation rules out. The second finds one placement that avoids every chunk's bad set. Both checks used only the three standard axioms listed in the audit. The probabilistic transfer and Alon's original asymptotic statement have separate verification status. [Lean lemmas](ShiftPacking.lean) · [Kernel audit](axioms.log) · [Formal statement of the open conjecture](../../statements/aist-alon-random-permutation-universality.lean)
+
+To reproduce the formal checks, use a Lake project with Lean 4.33.1 and Mathlib revision `0df444a360eaa60ab8c11dca51a86af692955474`. Run `lake env lean /path/to/ShiftPacking.lean` from that project.
+
+The Python verifier checks the scheduling and locality of the construction for all 720 permutations of length six. It tries packet sizes two and three, all 27 colorings of three chunks and nine common shifts. All 1,049,760 local replays agreed with the global scan. All 149,046 successful embeddings had the requested relative order, including 69,644 in which a later horizontal window supplied an earlier window with a rank choice. Run `python check_plans.py` from this directory. The verifier uses a rational acceptance rule and exercises the finite construction. The asymptotic estimates come from the written proof. [Finite verifier](check_plans.py)
