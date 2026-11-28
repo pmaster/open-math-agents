@@ -1,0 +1,3 @@
+'OnlineEmbedding.peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineEmbedding.virtual_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OnlineEmbedding.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
