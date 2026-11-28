@@ -1,0 +1,5 @@
+'Zieve32.three_branch_degree32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zieve32.degree32_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zieve32.number_of_distinct_passports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Zieve32.mem_allPassports_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+AuditFinal: 11.5s, exit 0
